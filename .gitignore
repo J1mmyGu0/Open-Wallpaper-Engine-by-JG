@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+**/xcuserdata/
+DerivedData/
+build/
+.build/
+*.xcresult
+__pycache__/

@@ -58,7 +58,7 @@ extension AppDelegate {
             DispatchQueue.main.async {
                 try? FileManager.default.copyItem(
                     at: url,
-                    to: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                    to: FileManager.default.wallpapersDirectory
                         .appending(path: url.lastPathComponent)
                 )
             }

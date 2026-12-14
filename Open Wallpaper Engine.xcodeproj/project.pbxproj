@@ -51,6 +51,16 @@
 		5EFC591D2A81ACBC005F97E2 /* StatusBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFC591C2A81ACBC005F97E2 /* StatusBar.swift */; };
 		5EFC591F2A81ACC3005F97E2 /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EFC591E2A81ACC3005F97E2 /* MainMenu.swift */; };
 		DAEE29C62A9CB52100633898 /* WebWallpaperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAEE29C52A9CB52100633898 /* WebWallpaperViewModel.swift */; };
+		E91B4407E946C1BB7F5BE03C /* SceneWallpaperViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBBDF6898DBFAE773FC01CEA /* SceneWallpaperViewModel.swift */; };
+		E571834A5A99724D34C6A36F /* SteamCmdService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3268D0659D572121E00E178B /* SteamCmdService.swift */; };
+		5D0B9F9648F2B682060973CD /* SteamCmdSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32544EA72675FFE53B341DDD /* SteamCmdSupport.swift */; };
+		67DB2185D9175A006010B148 /* WallpaperDirectory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 745E2824B8069D81502DF2D5 /* WallpaperDirectory.swift */; };
+		10E5D7859D62A444216FBC44 /* WorkshopAPIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C25D1182896D3F54B2551E0 /* WorkshopAPIService.swift */; };
+		245BFF13563DCB6A30589E26 /* WorkshopViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3819FCA5EDD5874575F57585 /* WorkshopViewModel.swift */; };
+		C4FBA09BDD967577FBA8D726 /* PKGParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED3DF1E8B2C477219DBFB3F4 /* PKGParser.swift */; };
+		9D11D9D688145F63C5824789 /* SceneModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A4E9D70EE2706643CAF5D8 /* SceneModels.swift */; };
+		A2160D46B3682AAFF9795688 /* TEXParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E5C88306226EF77990EF719 /* TEXParser.swift */; };
+		C3FA849EC08714D488C02723 /* WorkshopView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C98E261A6FB908E65524D8 /* WorkshopView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -110,6 +120,16 @@
 		5EFC591E2A81ACC3005F97E2 /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
 		B4AD1D0F2AA24E8200471AC8 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		DAEE29C52A9CB52100633898 /* WebWallpaperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebWallpaperViewModel.swift; sourceTree = "<group>"; };
+		DBBDF6898DBFAE773FC01CEA /* SceneWallpaperViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneWallpaperViewModel.swift"; sourceTree = "<group>"; };
+		3268D0659D572121E00E178B /* SteamCmdService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SteamCmdService.swift"; sourceTree = "<group>"; };
+		32544EA72675FFE53B341DDD /* SteamCmdSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SteamCmdSupport.swift"; sourceTree = "<group>"; };
+		745E2824B8069D81502DF2D5 /* WallpaperDirectory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WallpaperDirectory.swift"; sourceTree = "<group>"; };
+		9C25D1182896D3F54B2551E0 /* WorkshopAPIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkshopAPIService.swift"; sourceTree = "<group>"; };
+		3819FCA5EDD5874575F57585 /* WorkshopViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkshopViewModel.swift"; sourceTree = "<group>"; };
+		ED3DF1E8B2C477219DBFB3F4 /* PKGParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneParsers/PKGParser.swift"; sourceTree = "<group>"; };
+		A1A4E9D70EE2706643CAF5D8 /* SceneModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneParsers/SceneModels.swift"; sourceTree = "<group>"; };
+		4E5C88306226EF77990EF719 /* TEXParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SceneParsers/TEXParser.swift"; sourceTree = "<group>"; };
+		A7C98E261A6FB908E65524D8 /* WorkshopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "WorkshopView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -135,6 +155,7 @@
 		5E66A0DB2A8ADED400EE79D6 /* Components */ = {
 			isa = PBXGroup;
 			children = (
+				A7C98E261A6FB908E65524D8 /* WorkshopView.swift */,
 				5E51A4382AA30D6A00E46E99 /* Alerts */,
 				5E66A0EB2A8BAA6500EE79D6 /* ContextMenus */,
 				5E66A0D92A8ADECC00EE79D6 /* TopTabBar.swift */,
@@ -184,6 +205,15 @@
 		5E98F6C92A826E5300C12E34 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				DBBDF6898DBFAE773FC01CEA /* SceneWallpaperViewModel.swift */,
+				3268D0659D572121E00E178B /* SteamCmdService.swift */,
+				32544EA72675FFE53B341DDD /* SteamCmdSupport.swift */,
+				745E2824B8069D81502DF2D5 /* WallpaperDirectory.swift */,
+				9C25D1182896D3F54B2551E0 /* WorkshopAPIService.swift */,
+				3819FCA5EDD5874575F57585 /* WorkshopViewModel.swift */,
+				ED3DF1E8B2C477219DBFB3F4 /* PKGParser.swift */,
+				A1A4E9D70EE2706643CAF5D8 /* SceneModels.swift */,
+				4E5C88306226EF77990EF719 /* TEXParser.swift */,
 				5E7665252A2DC30D00E0E4B4 /* WEProject.swift */,
 				5EF28EBE2A8986AC0013ABBE /* WallpaperViewModel.swift */,
 				5EF28EC02A8990D90013ABBE /* VideoWallpaperViewModel.swift */,
@@ -379,6 +409,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E91B4407E946C1BB7F5BE03C /* SceneWallpaperViewModel.swift in Sources */,
+				E571834A5A99724D34C6A36F /* SteamCmdService.swift in Sources */,
+				5D0B9F9648F2B682060973CD /* SteamCmdSupport.swift in Sources */,
+				67DB2185D9175A006010B148 /* WallpaperDirectory.swift in Sources */,
+				10E5D7859D62A444216FBC44 /* WorkshopAPIService.swift in Sources */,
+				245BFF13563DCB6A30589E26 /* WorkshopViewModel.swift in Sources */,
+				C4FBA09BDD967577FBA8D726 /* PKGParser.swift in Sources */,
+				9D11D9D688145F63C5824789 /* SceneModels.swift in Sources */,
+				A2160D46B3682AAFF9795688 /* TEXParser.swift in Sources */,
+				C3FA849EC08714D488C02723 /* WorkshopView.swift in Sources */,
 				5E8C82032A9E15D0009E291B /* ExplorerItemMenu.swift in Sources */,
 				5E66A0EA2A8BAA5400EE79D6 /* ExplorerGlobalMenu.swift in Sources */,
 				5E51A43C2AA33F5500E46E99 /* GlobalSettingsService.swift in Sources */,

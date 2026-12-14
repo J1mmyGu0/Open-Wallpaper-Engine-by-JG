@@ -60,9 +60,7 @@ struct ContentView: View {
                         case 1:
                             WallpaperDiscover()
                         case 2:
-                            ExplorerTopBar(contentViewModel: viewModel)
-                            WorkingInProgress()
-                                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            WorkshopView(contentViewModel: viewModel)
                         default:
                             fatalError()
                         }
@@ -125,6 +123,9 @@ struct ContentView: View {
                 .frame(width: 600, height: 300)
         }
         .frame(minWidth: 1000, minHeight: 640, idealHeight: 800)
+        .onReceive(NotificationCenter.default.publisher(for: .workshopLibraryDidChange)) { _ in
+            viewModel.refresh()
+        }
     }
 }
 

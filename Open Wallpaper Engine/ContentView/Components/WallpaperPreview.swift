@@ -106,6 +106,13 @@ struct WallpaperPreview: SubviewOfContentView {
                         Text(wallpaperSize)
                     }
                     .font(.footnote)
+
+                    if wallpaperViewModel.currentWallpaper.project.type.lowercased() == "scene" {
+                        Text("Experimental Scene support: static layers only. Unsupported textures may show the preview image; animation and effects are not supported yet.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     
                     ViewThatFits(in: .horizontal) {
                         tags.animation(.spring(), value: isTagsHovered)
