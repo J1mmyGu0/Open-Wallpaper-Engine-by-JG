@@ -13,7 +13,7 @@ cp INSTALL-macOS.md "$app_path/Contents/Resources/INSTALL-macOS.md"
 codesign --force --deep --sign - --timestamp=none \
   --entitlements 'Open Wallpaper Engine/Open_Wallpaper_Engine.entitlements' "$app_path"
 codesign --verify --deep --strict --verbose=2 "$app_path"
-lipo -verify_arch arm64 x86_64 "$app_binary"
+lipo "$app_binary" -verify_arch arm64 x86_64
 python3 - "$app_path" <<'PY'
 import json, plistlib, sys
 from pathlib import Path
@@ -39,5 +39,5 @@ verify_directory="$(mktemp -d "${TMPDIR:-/tmp}/jg-release.XXXXXX")"
 trap 'rm -rf "$verify_directory"' EXIT
 ditto -x -k "build/release/$asset_name" "$verify_directory"
 codesign --verify --deep --strict --verbose=2 "$verify_directory/Open Wallpaper Engine.app"
-lipo -verify_arch arm64 x86_64 "$verify_directory/Open Wallpaper Engine.app/Contents/MacOS/Open Wallpaper Engine"
+lipo "$verify_directory/Open Wallpaper Engine.app/Contents/MacOS/Open Wallpaper Engine" -verify_arch arm64 x86_64
 echo 'PASS: packaged app signature and both architectures verified after extraction'
