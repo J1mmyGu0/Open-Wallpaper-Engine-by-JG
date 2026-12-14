@@ -12,6 +12,13 @@ Dream:
 这是一个面向 **macOS 13+** 的开源动态壁纸应用，使用 SwiftUI、AVKit、WebKit 和 SpriteKit。
 Windows 可以编辑源码；运行应用仍需要 Mac。
 
+## 下载应用
+
+前往 [Releases](https://github.com/J1mmyGu0/Open-Wallpaper-Engine-by-JG/releases)
+下载 `macOS-universal.zip`，解压后把 `Open Wallpaper Engine.app` 拖进“应用程序”。
+安装与首次打开说明见 [INSTALL-macOS.md](INSTALL-macOS.md)。
+当前预览版采用 ad-hoc 本地签名，尚未经过 Apple 公证。
+
 | 功能 | 当前实现与限制 |
 | --- | --- |
 | 视频、网页壁纸 | 保留原有播放功能；具体格式和网页兼容性需要实机验证 |
@@ -41,9 +48,12 @@ Web API key 当前保存在本机应用偏好设置中。请勿把凭据提交�
 ## 没有 Mac 时如何检查
 
 [macOS build and core checks](../../actions/workflows/macos-build.yml) 会在 GitHub
-托管的 Mac 上运行核心检查、编译 Intel/Apple Silicon 通用应用，并上传未签名测试包。
+托管的 Mac 上运行核心检查、编译 Intel/Apple Silicon 通用应用，签名并验证最终 ZIP。
 触发条件为 push、pull request，也可以从 Actions 手动运行。
 需要以对应提交的绿色运行结果为准；仅添加工作流不代表已经编译通过。
+
+主分支 push 构建成功后，会根据 `release.json` 发布尚不存在的版本，包含 `.app` ZIP、
+安装说明及 SHA-256；已存在的 Release 不会自动覆盖。
 
 在 Windows 本地可以运行：
 
