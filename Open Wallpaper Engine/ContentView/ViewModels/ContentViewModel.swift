@@ -6,6 +6,7 @@
 //
 
 import AVKit
+import Combine
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -47,6 +48,16 @@ class ContentViewModel: ObservableObject, DropDelegate {
     @Published var hoveredWallpaper: WEWallpaper?
     
     @Published var isUnsubscribeConfirming = false
+
+    lazy var steamCmd: SteamCmdService = {
+        let service = SteamCmdService()
+        steamCmdCancellable = service.objectWillChange.sink { [weak self] _ in
+            self?.objectWillChange.send()
+        }
+        return service
+    }()
+    lazy var workshopVM = WorkshopViewModel(steamCmd: steamCmd)
+    private var steamCmdCancellable: AnyCancellable?
     
     @Published var searchText = ""
     
@@ -73,23 +84,27 @@ class ContentViewModel: ObservableObject, DropDelegate {
 //    }
     
     private var urls: [URL] {
-        guard let contents = try? FileManager.default.contentsOfDirectory(
-            at: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0],
-            includingPropertiesForKeys: nil,
-            options: .skipsHiddenFiles
-        ) else {
-            return []
+        let fm = FileManager.default
+        // Keep existing libraries readable without moving or deleting users' files.
+        let roots = [fm.wallpapersDirectory, fm.urls(for: .documentDirectory, in: .userDomainMask)[0]]
+            + wallpaperUrls
+        let candidates = roots.flatMap { root -> [URL] in
+            if fm.fileExists(atPath: root.appending(path: "project.json").path) { return [root] }
+            return (try? fm.contentsOfDirectory(at: root, includingPropertiesForKeys: nil,
+                                               options: .skipsHiddenFiles)) ?? []
         }
-        return contents
+        return Array(Set(candidates.map(\.standardizedFileURL))).filter {
+            fm.fileExists(atPath: $0.appending(path: "project.json").path)
+        }.sorted { $0.path < $1.path }
     }
     
     /// Show all the wallpaper inside application wallpaper directory, without being filtered
     private var allWallpapers: [WEWallpaper] {
-        self.urls.map({ url in
+        self.urls.compactMap({ url in
             if let data = try? Data(contentsOf: url.appending(path: "project.json")), let project = try? JSONDecoder().decode(WEProject.self, from: data) {
                 return WEWallpaper(using: project, where: url)
             } else {
-                return WEWallpaper(using: .invalid, where: url)
+                return nil
             }
         })
     }
@@ -338,7 +353,7 @@ class ContentViewModel: ObservableObject, DropDelegate {
                 DispatchQueue.main.async {
                     try? FileManager.default.copyItem(
                         at: url,
-                        to: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                        to: FileManager.default.wallpapersDirectory
                             .appending(path: url.lastPathComponent)
                     )
                 }
@@ -370,7 +385,7 @@ class ContentViewModel: ObservableObject, DropDelegate {
                             DispatchQueue.main.async {
                                 do {
                                     try wallpaperDirectoryWrapper.write(
-                                        to: FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appending(path: String(filename.prefix(filename.count - 4))),
+                                        to: FileManager.default.wallpapersDirectory.appending(path: String(filename.prefix(filename.count - 4))),
                                         originalContentsURL: nil)
                                 } catch {
                                     print(error)

@@ -1,0 +1,43 @@
+name: macOS build and core checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check project registration
+        run: python3 scripts/check_project.py
+      - name: Check Xcode project syntax
+        run: plutil -lint 'Open Wallpaper Engine.xcodeproj/project.pbxproj'
+      - name: Run package, Workshop response and import checks
+        run: |
+          mkdir -p build
+          swiftc -parse-as-library \
+            'Open Wallpaper Engine/Services/SteamCmdSupport.swift' \
+            'Open Wallpaper Engine/Services/WorkshopAPIService.swift' \
+            'Open Wallpaper Engine/Services/SceneParsers/PKGParser.swift' \
+            'Open Wallpaper Engine/Services/SceneParsers/SceneModels.swift' \
+            Tests/CoreChecks.swift -o build/core-checks
+          ./build/core-checks
+      - name: Build universal macOS application
+        run: |
+          xcodebuild -project 'Open Wallpaper Engine.xcodeproj' \
+            -scheme 'Open Wallpaper Engine' -configuration Release \
+            -destination 'generic/platform=macOS' -derivedDataPath build/DerivedData \
+            ARCHS='arm64 x86_64' ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package unsigned test application
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent \
+            'build/DerivedData/Build/Products/Release/Open Wallpaper Engine.app' \
+            build/Open-Wallpaper-Engine-macOS-unsigned.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Open-Wallpaper-Engine-macOS-unsigned
+          path: build/Open-Wallpaper-Engine-macOS-unsigned.zip
