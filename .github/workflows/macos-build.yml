@@ -20,6 +20,8 @@ jobs:
           mkdir -p build
           swiftc -parse-as-library \
             'Open Wallpaper Engine/Services/SteamCmdSupport.swift' \
+            'Open Wallpaper Engine/Services/SteamCmdService.swift' \
+            'Open Wallpaper Engine/Services/WallpaperDirectory.swift' \
             'Open Wallpaper Engine/Services/WorkshopAPIService.swift' \
             'Open Wallpaper Engine/Services/SceneParsers/PKGParser.swift' \
             'Open Wallpaper Engine/Services/SceneParsers/SceneModels.swift' \

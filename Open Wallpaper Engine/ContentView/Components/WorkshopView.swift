@@ -50,7 +50,7 @@ private struct SteamCmdNotInstalledView: View {
                 .foregroundStyle(.secondary)
 
             HStack {
-                Text("brew install steamcmd")
+                Text("brew install --cask steamcmd")
                     .font(.system(.body, design: .monospaced))
                     .padding(.horizontal, 12)
                     .padding(.vertical, 8)
@@ -59,7 +59,7 @@ private struct SteamCmdNotInstalledView: View {
 
                 Button {
                     NSPasteboard.general.clearContents()
-                    NSPasteboard.general.setString("brew install steamcmd", forType: .string)
+                    NSPasteboard.general.setString("brew install --cask steamcmd", forType: .string)
                     isCopied = true
                     DispatchQueue.main.asyncAfter(deadline: .now() + 2) { isCopied = false }
                 } label: {

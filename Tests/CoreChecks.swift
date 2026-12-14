@@ -8,7 +8,7 @@ struct CoreChecks {
         checks += 1
     }
 
-    static func main() throws {
+    static func main() async throws {
         check(SteamCmdSupport.isWorkshopID("123456789"), "numeric Workshop ID")
         for bad in ["", "0", "../123", "+quit", "１２３", "18446744073709551616"] {
             check(!SteamCmdSupport.isWorkshopID(bad), "reject invalid ID")
@@ -74,6 +74,68 @@ struct CoreChecks {
             do { _ = try PKGParser(data: invalid); preconditionFailure("Truncated package must fail") }
             catch { checks += 1 }
         }
+        try await checkSteamProcess(in: temp)
         print("PASS: \(checks) core checks")
+    }
+
+    @MainActor
+    static func checkSteamProcess(in temp: URL) async throws {
+        let fm = FileManager.default
+        let source = temp.appending(path: "download with spaces/123")
+        let library = temp.appending(path: "process-library")
+        try fm.createDirectory(at: source, withIntermediateDirectories: true)
+        try Data(#"{"type":"video","file":"test.mp4","title":"Process fixture","preview":"preview.jpg"}"#.utf8)
+            .write(to: source.appending(path: "project.json"))
+        let script = temp.appending(path: "fake-steamcmd.sh")
+        let quotedSource = "'" + source.path.replacingOccurrences(of: "'", with: "'\\''") + "'"
+        let shell = """
+        #!/bin/sh
+        if [ "$1" = "+login" ]; then
+            if [ "$3" != "+workshop_download_item" ] || [ "$4" != "431960" ]; then exit 2; fi
+            if [ "$5" = "123" ]; then
+                printf 'Success. Downloaded item 123 to "%s" (42 bytes)\\n' \(quotedSource)
+            else
+                printf 'ERROR! Download failed\\n'
+                exit 1
+            fi
+        else
+            IFS= read -r command
+            # This branch only succeeds when the credential command arrived on stdin.
+            if [ "$command" != 'login "fixture" "fixture-password"' ]; then exit 3; fi
+            printf 'Waiting for user info...OK\\n'
+        fi
+        """
+        try shell.write(to: script, atomically: true, encoding: .utf8)
+        try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: script.path)
+        let defaults = UserDefaults.standard
+        let oldPath = defaults.object(forKey: "SteamCmdPath")
+        let oldUsername = defaults.object(forKey: "SteamLastUsername")
+        defer {
+            defaults.set(oldPath, forKey: "SteamCmdPath")
+            defaults.set(oldUsername, forKey: "SteamLastUsername")
+        }
+        let service = SteamCmdService(libraryDirectory: library)
+        service.setCustomPath(script.path)
+        service.login(username: "fixture", password: "fixture-password")
+        for _ in 0..<200 {
+            if !service.isLoggingIn { break }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        check(service.isLoggedIn, "SteamCMD authenticates through stdin")
+        service.downloadWorkshopItem(workshopId: "123")
+        for _ in 0..<200 {
+            if service.downloadProgress["123"] == .completed { break }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        check(service.downloadProgress["123"] == .completed, "SteamCMD subprocess imports reported path")
+        check(fm.fileExists(atPath: library.appending(path: "123/project.json").path), "download enters selected library")
+        service.downloadWorkshopItem(workshopId: "124")
+        for _ in 0..<200 {
+            if case .failed = service.downloadProgress["124"] { break }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        if case .failed = service.downloadProgress["124"] { checks += 1 }
+        else { preconditionFailure("SteamCMD failure must not appear completed") }
+        check(!fm.fileExists(atPath: library.appending(path: "124").path), "failed download does not import")
     }
 }

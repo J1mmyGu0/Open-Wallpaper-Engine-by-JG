@@ -3,7 +3,7 @@ a branch from project open-wallpaper-engine, willing to develop, including Steam
 # 梦想遥遥无几，但是行动证明一切
 
 Dream:
-还未实现功能：
+目标与进度：
 1. Steam Workshop search and SteamCMD download: implementation integrated; build and account/download verification are tracked separately below.
 2. Scene wallpapers: basic static-layer implementation integrated; full animation/effect compatibility is still a goal.
 

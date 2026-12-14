@@ -21,9 +21,13 @@ class SteamCmdService: ObservableObject {
     private static let lastUsernameKey = "SteamLastUsername"
     // SteamCMD shares its session/cache: never run two instances concurrently.
     private let worker = DispatchQueue(label: "jg.steamcmd", qos: .userInitiated)
+    private let libraryDirectory: URL?
     var isInstalled: Bool { steamCmdPath != nil }
 
-    init() { detectSteamCmd() }
+    init(libraryDirectory: URL? = nil) {
+        self.libraryDirectory = libraryDirectory
+        detectSteamCmd()
+    }
 
     func detectSteamCmd() {
         let home = FileManager.default.homeDirectoryForCurrentUser.path
@@ -96,7 +100,7 @@ class SteamCmdService: ObservableObject {
               SteamCmdSupport.isWorkshopID(workshopId) else { return }
         if case .downloading = downloadProgress[workshopId] { return }
         let username = steamUsername
-        let library = FileManager.default.wallpapersDirectory
+        let library = libraryDirectory ?? FileManager.default.wallpapersDirectory
         downloadProgress[workshopId] = .downloading(status: "Queued...")
         worker.async {
             let result = Self.run(path: path, arguments: [
@@ -147,7 +151,8 @@ class SteamCmdService: ObservableObject {
         process.arguments = arguments
         process.standardOutput = pipe
         process.standardError = pipe
-        process.standardInput = input == nil ? FileHandle.nullDevice : stdin
+        if input == nil { process.standardInput = FileHandle.nullDevice }
+        else { process.standardInput = stdin }
         let finished = DispatchSemaphore(value: 0)
         process.terminationHandler = { _ in finished.signal() }
         do { try process.run() } catch { return ("", -1) }
